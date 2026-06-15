@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Hub</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+}
+
+header{
+    background:linear-gradient(135deg,#0d6efd,#0047ab);
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+}
+
+header h1{
+    font-size:3rem;
+}
+
+header p{
+    margin-top:10px;
+    font-size:1.2rem;
+}
+
+nav{
+    background:#003366;
+    padding:15px;
+    text-align:center;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 15px;
+    font-weight:bold;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+    padding:30px 0;
+}
+
+.section-title{
+    text-align:center;
+    color:#003366;
+    margin-bottom:25px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h3{
+    color:#0d6efd;
+}
+
+.features ul{
+    list-style:none;
+}
+
+.features li{
+    padding:10px;
+    background:white;
+    margin-bottom:10px;
+    border-left:5px solid #0d6efd;
+}
+
+.event-box{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,.1);
+}
+
+input{
+    width:70%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    background:#0d6efd;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#003366;
+}
+
+#eventList{
+    margin-top:20px;
+}
+
+#eventList li{
+    list-style:none;
+    padding:10px;
+    background:#eaf2ff;
+    margin-bottom:10px;
+    border-radius:5px;
+}
+
+footer{
+    background:#003366;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:30px;
+}
+
+.login-box{
+    max-width:400px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,.1);
+}
+
+.login-box input{
+    width:100%;
+    margin-bottom:10px;
+}
+
+.dashboard{
+    display:none;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th,table td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+
+table th{
+    background:#0d6efd;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Campus Hub</h1>
+    <p>Smart Digital Platform for Campus Management & Student Engagement</p>
+</header>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#features">Features</a>
+    <a href="#events">Events</a>
+    <a href="#attendance">Attendance</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="container" id="about">
+    <h2 class="section-title">About Campus Hub</h2>
+    <div class="card">
+        Campus Hub is a centralized platform that connects students,
+        faculty, clubs, events, attendance records and academic resources.
+    </div>
+</div>
+
+<div class="container">
+    <h2 class="section-title">Modules</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Student Portal</h3>
+            <p>Access attendance, notes and events.</p>
+        </div>
+
+        <div class="card">
+            <h3>Faculty Portal</h3>
+            <p>Manage classes and announcements.</p>
+        </div>
+
+        <div class="card">
+            <h3>Admin Dashboard</h3>
+            <p>Control users and activities.</p>
+        </div>
+
+        <div class="card">
+            <h3>Event Management</h3>
+            <p>Track campus events efficiently.</p>
+        </div>
+
+    </div>
+</div>
+
+<div class="container features" id="features">
+
+    <h2 class="section-title">Key Features</h2>
+
+    <ul>
+        <li>📢 Announcements</li>
+        <li>📚 Notes & Resources</li>
+        <li>📅 Event Management</li>
+        <li>🎓 Student Portal</li>
+        <li>👨‍🏫 Faculty Portal</li>
+        <li>📈 Attendance Tracking</li>
+        <li>🔔 Notifications</li>
+        <li>💬 Discussion Forum</li>
+    </ul>
+
+</div>
+
+<div class="container" id="events">
+
+    <h2 class="section-title">Event Management</h2>
+
+    <div class="event-box">
+
+        <input
+            type="text"
+            id="eventInput"
+            placeholder="Enter Event Name">
+
+        <button onclick="addEvent()">
+            Add Event
+        </button>
+
+        <ul id="eventList"></ul>
+
+    </div>
+
+</div>
+
+<div class="container" id="attendance">
+
+    <h2 class="section-title">Attendance Tracker</h2>
+
+    <table>
+
+        <tr>
+            <th>Name</th>
+            <th>Attendance %</th>
+        </tr>
+
+        <tr>
+            <td>Student A</td>
+            <td>92%</td>
+        </tr>
+
+        <tr>
+            <td>Student B</td>
+            <td>88%</td>
+        </tr>
+
+        <tr>
+            <td>Student C</td>
+            <td>95%</td>
+        </tr>
+
+    </table>
+
+</div>
+
+<div class="container">
+
+    <h2 class="section-title">Login</h2>
+
+    <div class="login-box">
+
+        <input
+            type="text"
+            id="username"
+            placeholder="Username">
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Password">
+
+        <button onclick="login()">
+            Login
+        </button>
+
+        <p id="loginMessage"></p>
+
+    </div>
+
+</div>
+
+<div class="container dashboard" id="dashboard">
+
+    <h2 class="section-title">
+        Dashboard
+    </h2>
+
+    <div class="card">
+        Welcome to Campus Hub Dashboard
+    </div>
+
+</div>
+
+<div class="container" id="contact">
+
+    <h2 class="section-title">
+        Contact
+    </h2>
+
+    <div class="card">
+        Email: campushub@college.edu
+        <br><br>
+        Phone: +91 9876543210
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Campus Hub | College Management System
+</footer>
+
+<script>
+
+function addEvent(){
+
+    let event =
+    document.getElementById("eventInput").value;
+
+    if(event===""){
+        alert("Enter Event Name");
+        return;
+    }
+
+    let li =
+    document.createElement("li");
+
+    li.innerHTML =
+    event +
+    " <button onclick='this.parentElement.remove()'>Delete</button>";
+
+    document
+    .getElementById("eventList")
+    .appendChild(li);
+
+    document
+    .getElementById("eventInput")
+    .value="";
+}
+
+function login(){
+
+    let user =
+    document.getElementById("username").value;
+
+    let pass =
+    document.getElementById("password").value;
+
+    if(user==="admin" && pass==="admin123"){
+
+        document
+        .getElementById("loginMessage")
+        .innerHTML =
+        "Login Successful";
+
+        document
+        .getElementById("dashboard")
+        .style.display="block";
+
+    }
+    else{
+
+        document
+        .getElementById("loginMessage")
+        .innerHTML =
+        "Invalid Credentials";
+    }
+}
+
+</script>
+
+</body>
+</html>
